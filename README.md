@@ -58,6 +58,16 @@ This repository distills recurring upstream regressions across **vLLM**, **LMCac
 
 ---
 
+## Phase 2 Cross-Engine Reference Adapters (`kv_lifecycle.adapters`)
+
+| Engine / Connector Model | Clean Adapter | Fault Regression Model | Target Ecosystem |
+|---|---|---|---|
+| **Mooncake v1 Connector** | `MooncakeConnectorAdapter` | `MooncakeMissingFallbackFault` (**I1**) | [kvcache-ai/Mooncake#6308](https://github.com/kvcache-ai/Mooncake/pull/6308) |
+| **LMCache MP L2 & Serde** | `LMCacheL2Adapter` | `LMCacheUnlockedDeleteFault` (**I1**) | [LMCache/LMCache#7548](https://github.com/LMCache/LMCache/pull/7548) · [#7358](https://github.com/LMCache/LMCache/pull/7358) |
+| **Hybrid Mamba + Attention KV** | `HybridMambaOffloadAdapter` | `HybridMambaBoundsFault` (**I3**) | [vllm-project/vllm#75456](https://github.com/vllm-project/vllm/pull/75456) |
+
+---
+
 ## Quickstart
 
 ```bash
