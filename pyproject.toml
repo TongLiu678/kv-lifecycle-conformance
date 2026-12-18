@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kv-lifecycle-conformance"
+version = "0.1.0"
+description = "Pure-CPU lifecycle contract (I1–I5) and randomized state-machine conformance harness for LLM KV-cache offloading."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Tong Liu", email = "tongliu6556@gmail.com" },
+]
+keywords = ["llm", "kv-cache", "vllm", "lmcache", "conformance", "property-based-testing"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+kv-conformance = "kv_lifecycle.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/TongLiu678/kv-lifecycle-conformance"
+Blog = "https://tongliu678.github.io/posts/kv-offload-lifecycle-bugs/"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
