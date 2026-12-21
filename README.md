@@ -65,6 +65,9 @@ This repository distills recurring upstream regressions across **vLLM**, **LMCac
 | **Mooncake v1 Connector** | `MooncakeConnectorAdapter` | `MooncakeMissingFallbackFault` (**I1**) | [kvcache-ai/Mooncake#6308](https://github.com/kvcache-ai/Mooncake/pull/6308) |
 | **LMCache MP L2 & Serde** | `LMCacheL2Adapter` | `LMCacheUnlockedDeleteFault` (**I1**) | [LMCache/LMCache#7548](https://github.com/LMCache/LMCache/pull/7548) · [#7358](https://github.com/LMCache/LMCache/pull/7358) |
 | **Hybrid Mamba + Attention KV** | `HybridMambaOffloadAdapter` | `HybridMambaBoundsFault` (**I3**) | [vllm-project/vllm#75456](https://github.com/vllm-project/vllm/pull/75456) |
+| **Tiering Store Cascade** | `TieringStoreAdapter` | `TieringStoreRollbackFault` (**I1**) | [vllm-project/vllm#76139](https://github.com/vllm-project/vllm/issues/76139) |
+| **Multi-Group Hybrid Config** | `MultiGroupHybridAdapter` | `MultiGroupLoadFailureFault` (**I1**) | [vllm-project/vllm#74929](https://github.com/vllm-project/vllm/pull/74929) · [#73380](https://github.com/vllm-project/vllm/pull/73380) |
+| **Disk Offload Coordinator** | `DiskOffloadAdapter` | `DiskSilentFailureFault` (**I1**) | [vllm-project/vllm#74929](https://github.com/vllm-project/vllm/pull/74929) · [#73380](https://github.com/vllm-project/vllm/pull/73380) |
 
 ---
 
