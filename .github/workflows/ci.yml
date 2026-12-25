@@ -22,3 +22,5 @@ jobs:
         run: pytest -v
       - name: Run CLI fault-model demo
         run: kv-conformance
+      - name: Run naive-vs-contract benchmark & shrinker
+        run: kv-conformance-bench --stress-seeds 100

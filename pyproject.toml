@@ -20,9 +20,12 @@ dev = ["pytest>=8.0"]
 
 [project.scripts]
 kv-conformance = "kv_lifecycle.cli:main"
+kv-conformance-bench = "kv_lifecycle.benchmark:main"
 
 [project.urls]
 Homepage = "https://github.com/TongLiu678/kv-lifecycle-conformance"
+RFC = "https://github.com/vllm-project/vllm/issues/74139"
+DeepDive = "https://tongliu678.github.io/posts/pure-cpu-kv-offload-conformance/"
 Blog = "https://tongliu678.github.io/posts/kv-offload-lifecycle-bugs/"
 
 [tool.setuptools]

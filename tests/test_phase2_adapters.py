@@ -3,18 +3,25 @@
 import pytest
 
 from kv_lifecycle.adapters import (
+    BranchForkPrefetchLeakFault,
+    CrossNodeRestoreEpochFault,
     DiskOffloadAdapter,
     DiskSilentFailureFault,
     HybridMambaBoundsFault,
     HybridMambaOffloadAdapter,
     LMCacheL2Adapter,
     LMCacheUnlockedDeleteFault,
+    LookaheadSSDOffloadAdapter,
     MooncakeConnectorAdapter,
     MooncakeMissingFallbackFault,
     MultiGroupHybridAdapter,
     MultiGroupLoadFailureFault,
+    PrefetchCancelHandleLeakFault,
+    QuotaEvictionHoldFault,
     TieringStoreAdapter,
     TieringStoreRollbackFault,
+    TreeParentEvictWhileChildActiveFault,
+    TreePrefixSSDAdapter,
 )
 from kv_lifecycle.fuzzer import FuzzConfig, run_conformance_suite
 
@@ -28,6 +35,8 @@ from kv_lifecycle.fuzzer import FuzzConfig, run_conformance_suite
         TieringStoreAdapter,
         MultiGroupHybridAdapter,
         DiskOffloadAdapter,
+        LookaheadSSDOffloadAdapter,
+        TreePrefixSSDAdapter,
     ],
 )
 def test_phase2_clean_adapters_pass_full_conformance_suite(adapter_cls) -> None:
@@ -45,6 +54,11 @@ def test_phase2_clean_adapters_pass_full_conformance_suite(adapter_cls) -> None:
         (TieringStoreRollbackFault, "I1"),
         (MultiGroupLoadFailureFault, "I1"),
         (DiskSilentFailureFault, "I1"),
+        (PrefetchCancelHandleLeakFault, "I1"),
+        (QuotaEvictionHoldFault, "I2"),
+        (CrossNodeRestoreEpochFault, "I4"),
+        (TreeParentEvictWhileChildActiveFault, "I3"),
+        (BranchForkPrefetchLeakFault, "I1"),
     ],
 )
 def test_phase2_fault_variants_are_caught(fault_cls, expected_invariant: str) -> None:
